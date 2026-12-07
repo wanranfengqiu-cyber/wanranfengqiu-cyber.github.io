@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>孙余鹏 | 后端开发工程师 · Agent Harness</title>
+  <meta name="description" content="孙余鹏 · 后端开发工程师 · Agent Harness / Context Engineering · 重庆邮电大学 2027 届">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230a0a0b'/><text x='50' y='66' text-anchor='middle' font-size='42' font-family='Arial' font-weight='700' fill='%2360a5fa'>SYP</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <nav class="floating-nav" id="floatingNav">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">SYP</a>
+      <div class="nav-links">
+        <a href="#about" data-section="about">关于</a>
+        <a href="#skills" data-section="skills">技能</a>
+        <a href="#projects" data-section="projects">项目</a>
+        <a href="#achievements" data-section="achievements">荣誉</a>
+        <a href="#contact" data-section="contact">联系</a>
+      </div>
+      <a href="https://github.com/wanranfengqiu-cyber" target="_blank" rel="noreferrer" class="nav-github" aria-label="GitHub">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A12.1 12.1 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576A12.01 12.01 0 0 0 24 12c0-6.627-5.373-12-12-12Z"/></svg>
+      </a>
+    </div>
+  </nav>
+
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="grid-bg"></div>
+      <div class="gradient-orb orb-1"></div>
+      <div class="gradient-orb orb-2"></div>
+      <div class="gradient-orb orb-3"></div>
+      <div class="particle-field" id="particleField"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge animate-in">
+        <span class="badge-dot"></span>
+        <span>Open to Backend / Agent Internship</span>
+      </div>
+      <h1 class="hero-title animate-in delay-1">
+        <span class="title-line">你好，我是</span>
+        <span class="title-name">孙余鹏</span>
+      </h1>
+      <p class="hero-subtitle animate-in delay-2">
+        <span class="typing-text" id="typingText"></span>
+        <span class="typing-cursor">|</span>
+      </p>
+      <div class="hero-stats animate-in delay-3">
+        <div class="stat-item">
+          <span class="stat-number">02</span>
+          <span class="stat-label">段实习</span>
+          <span class="stat-live">INTERNSHIP</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">03</span>
+          <span class="stat-label">核心项目</span>
+          <span class="stat-live">BUILT</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">2027</span>
+          <span class="stat-label">届本科</span>
+          <span class="stat-live">TARGET</span>
+        </div>
+      </div>
+      <div class="hero-actions animate-in delay-4">
+        <a class="btn btn-primary" href="#projects">
+          <span>查看项目</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+        </a>
+        <a class="btn btn-secondary" href="#contact"><span>联系我</span></a>
+        <a class="btn btn-ghost" href="https://github.com/wanranfengqiu-cyber" target="_blank" rel="noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A12.1 12.1 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576A12.01 12.01 0 0 0 24 12c0-6.627-5.373-12-12-12Z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+    <div class="scroll-indicator animate-in delay-5">
+      <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+      <span>向下滚动</span>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">ABOUT ME</span>
+        <h2 class="section-title">关于我</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-card about-intro reveal">
+          <div class="about-avatar">
+            <img src="assets/avatar.jpg" alt="孙余鹏" loading="eager">
+            <div class="avatar-ring"></div>
+          </div>
+          <div class="about-text">
+            <h3>后端开发工程师 &amp; Agent Harness</h3>
+            <p>重庆邮电大学通信工程本科，2027 届。聚焦 <strong>Java 后端</strong>、<strong>Agent Harness</strong>、上下文工程与 RAG 检索，喜欢把长链路、状态和失败恢复做成可验证的工程问题。</p>
+            <p>在实在智能参与企业级 AI Agent 平台的长任务上下文治理与恢复链路；在利宝保险完成合同智能审查系统的后端、异步任务、版本控制与证据回溯。</p>
+            <div class="about-tags">
+              <span class="tag">🎓 重庆邮电大学本科</span>
+              <span class="tag">🧠 Agent Harness</span>
+              <span class="tag">🧩 Context Engineering</span>
+              <span class="tag">🔍 Java 后端 / RAG</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-cards-row">
+          <div class="about-card about-education reveal">
+            <div class="card-icon">🎓</div>
+            <h4>教育背景</h4>
+            <div class="education-item">
+              <span class="edu-school">重庆邮电大学</span>
+              <span class="edu-degree">通信工程 · 本科 · 2023.09 - 2027.06</span>
+            </div>
+            <div class="education-item">
+              <span class="edu-school">求职方向</span>
+              <span class="edu-degree">后端开发工程师 · 校招 / 实习</span>
+            </div>
+          </div>
+          <div class="about-card about-focus reveal">
+            <div class="card-icon">🎯</div>
+            <h4>当前方向</h4>
+            <ul class="focus-list">
+              <li>长任务上下文治理与恢复</li>
+              <li>Session Tree / Checkpoint / Resume</li>
+              <li>异步后端与 RAG 证据校验</li>
+              <li>Agent 与企业流程自动化</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="skills">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">TECH STACK</span>
+        <h2 class="section-title">技术栈</h2>
+        <p class="section-desc">后端工程、Agent 运行时和检索链路的组合能力</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-category reveal">
+          <div class="skill-category-header"><div class="skill-icon">☕</div><h3>语言与后端</h3></div>
+          <div class="skill-items"><div class="skill-chip skill-expert">Java</div><div class="skill-chip skill-expert">Python</div><div class="skill-chip skill-proficient">Spring Boot</div><div class="skill-chip skill-proficient">Spring MVC</div><div class="skill-chip skill-proficient">FastAPI</div><div class="skill-chip skill-proficient">asyncio</div></div>
+        </div>
+        <div class="skill-category reveal">
+          <div class="skill-category-header"><div class="skill-icon">🤖</div><h3>Agent / Harness</h3></div>
+          <div class="skill-items"><div class="skill-chip skill-expert">LangChain</div><div class="skill-chip skill-expert">LangGraph</div><div class="skill-chip skill-expert">Agent Loop</div><div class="skill-chip skill-expert">ReAct</div><div class="skill-chip skill-proficient">DSH</div><div class="skill-chip skill-proficient">Claude Code / Pi</div></div>
+        </div>
+        <div class="skill-category reveal">
+          <div class="skill-category-header"><div class="skill-icon">⚡</div><h3>上下文与工具</h3></div>
+          <div class="skill-items"><div class="skill-chip skill-expert">Tool Calling</div><div class="skill-chip skill-expert">MCP</div><div class="skill-chip skill-expert">Context Compression</div><div class="skill-chip skill-expert">Session Tree</div><div class="skill-chip skill-proficient">Active Branch</div><div class="skill-chip skill-proficient">Checkpoint / Resume</div></div>
+        </div>
+        <div class="skill-category reveal">
+          <div class="skill-category-header"><div class="skill-icon">🗄️</div><h3>数据库与消息</h3></div>
+          <div class="skill-items"><div class="skill-chip skill-proficient">MySQL</div><div class="skill-chip skill-proficient">Redis</div><div class="skill-chip skill-proficient">RabbitMQ</div><div class="skill-chip skill-proficient">Outbox</div><div class="skill-chip skill-proficient">幂等 / 重试</div></div>
+        </div>
+        <div class="skill-category reveal">
+          <div class="skill-category-header"><div class="skill-icon">🔍</div><h3>RAG / 检索</h3></div>
+          <div class="skill-items"><div class="skill-chip skill-proficient">Lucene BM25</div><div class="skill-chip skill-proficient">Embedding</div><div class="skill-chip skill-proficient">Vector Search</div><div class="skill-chip skill-familiar">RRF</div><div class="skill-chip skill-familiar">Cross-Encoder</div><div class="skill-chip skill-proficient">证据校验</div></div>
+        </div>
+        <div class="skill-category reveal">
+          <div class="skill-category-header"><div class="skill-icon">🛠️</div><h3>工程与交付</h3></div>
+          <div class="skill-items"><div class="skill-chip skill-proficient">Git</div><div class="skill-chip skill-proficient">Docker</div><div class="skill-chip skill-proficient">pytest</div><div class="skill-chip skill-expert">Codex</div><div class="skill-chip skill-expert">Claude Code</div><div class="skill-chip skill-proficient">影刀 / 实在 RPA</div></div>
+        </div>
+      </div>
+      <div class="skill-legend reveal">
+        <span class="legend-item"><span class="legend-dot expert"></span>熟练实践</span>
+        <span class="legend-item"><span class="legend-dot proficient"></span>项目使用</span>
+        <span class="legend-item"><span class="legend-dot familiar"></span>了解</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">FEATURED PROJECTS</span>
+        <h2 class="section-title">精选项目</h2>
+        <p class="section-desc">从 Agent 上下文治理，到异步后端和证据可追溯的检索链路</p>
+      </div>
+
+      <div class="project-featured reveal">
+        <div class="project-featured-badge">🏆 核心项目 · Agent Harness</div>
+        <div class="project-featured-content">
+          <div class="project-featured-info">
+            <h3>Soiawork 企业级 AI Agent / Coding Agent 平台</h3>
+            <p class="project-date">2026.07 - 2026.11 · 实在智能 · Agent 开发实习生</p>
+            <p class="project-desc">面向企业任务、知识与执行器统一编排，所在企业入选 <strong>2026 CHINA AI 100</strong>。负责长任务上下文治理与恢复链路，以 <strong>Session Tree、Active Branch 和分层压缩</strong> 支撑多轮续跑、分支切换与中断恢复。</p>
+            <div class="project-highlights">
+              <div class="highlight-item"><span class="highlight-number">86.7%</span><span class="highlight-label">pass^1</span></div>
+              <div class="highlight-item"><span class="highlight-number">92.0%</span><span class="highlight-label">恢复成功率</span></div>
+              <div class="highlight-item"><span class="highlight-number">-18.4%</span><span class="highlight-label">Token 消耗</span></div>
+              <div class="highlight-item"><span class="highlight-number">-12.7%</span><span class="highlight-label">P95 延迟</span></div>
+            </div>
+            <div class="project-tech"><span>Python</span><span>Agent Harness</span><span>Session Tree</span><span>Context Engineering</span><span>Checkpoint / Resume</span><span>Tool Calling</span></div>
+            <div class="project-links">
+              <a class="project-link" href="https://github.com/wanranfengqiu-cyber" target="_blank" rel="noreferrer">GitHub 主页</a>
+            </div>
+          </div>
+          <div class="project-featured-visual">
+            <div class="agent-kernel">
+              <div class="kernel-head"><span>SESSION TREE</span><span class="kernel-live"><i></i> ACTIVE</span></div>
+              <div class="kernel-flow">
+                <div class="kernel-node kernel-root"><span>ROOT</span><strong>企业任务</strong><small>目标 / 身份 / 业务状态</small></div>
+                <div class="kernel-line"></div>
+                <div class="kernel-branches">
+                  <div class="kernel-node"><span>BRANCH 01</span><strong>上下文治理</strong><small>Write / Select / Compress</small></div>
+                  <div class="kernel-node kernel-active"><span>ACTIVE</span><strong>工具执行</strong><small>Tool Calling / MCP</small></div>
+                </div>
+                <div class="kernel-line"></div>
+                <div class="kernel-node kernel-checkpoint"><span>CHECKPOINT</span><strong>Resume</strong><small>中断恢复 · 分支重建</small></div>
+              </div>
+              <div class="kernel-metrics"><span>80 × 4 回放</span><span>状态保留 94.5%</span><span>CI 不含 0</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="projects-showcase">
+        <div class="showcase-card reveal">
+          <div class="showcase-image showcase-image-code">
+            <div class="contract-map">
+              <div class="cm-title">CONTRACT REVIEW PIPELINE</div>
+              <div class="cm-flow">
+                <div class="cm-node"><small>INPUT</small><strong>DOCX</strong></div>
+                <div class="cm-arrow">→</div>
+                <div class="cm-node"><small>RECALL</small><strong>BM25</strong></div>
+                <div class="cm-arrow">→</div>
+                <div class="cm-node"><small>REASON</small><strong>LLM</strong></div>
+                <div class="cm-arrow">→</div>
+                <div class="cm-node cm-highlight"><small>EVIDENCE</small><strong>原文 + 法条</strong></div>
+              </div>
+              <div class="cm-footer"><span>54 类标准合同</span><span>540 份 DOCX</span><span>EMS 回写</span></div>
+            </div>
+          </div>
+          <div class="showcase-info">
+            <div class="showcase-meta"><span class="showcase-stars">JAVA · RAG</span><span class="showcase-lang">利宝保险 · 2026.02 - 2026.06</span></div>
+            <h3>合同智能审查系统</h3>
+            <p>标准合同走模板差异比对与字段校验，非标合同走法条检索与大模型预审。通过 Apache POI 保留原文锚点，Lucene + BM25 召回候选法条，并校验模型引用的证据编号与位置。</p>
+            <div class="showcase-kpis">
+              <div class="kpi-item"><span class="kpi-num">540</span><span class="kpi-label">回归文档</span></div>
+              <div class="kpi-item"><span class="kpi-num">54</span><span class="kpi-label">合同类型</span></div>
+              <div class="kpi-item"><span class="kpi-num">Outbox</span><span class="kpi-label">异步一致性</span></div>
+            </div>
+            <div class="project-tech"><span>Spring Boot</span><span>MySQL</span><span>Redis</span><span>RabbitMQ</span><span>Lucene</span></div>
+          </div>
+        </div>
+
+        <div class="showcase-card reveal">
+          <div class="showcase-image showcase-image-code">
+            <div class="rpa-map">
+              <div class="rpa-head"><span>RPA DELIVERY</span><span class="kernel-live"><i></i> SHIPPED</span></div>
+              <div class="rpa-grid">
+                <span>组件包</span><span>流程</span><span>客户</span><span>异常</span>
+                <span>重试</span><span>部署</span><span>文档</span><span>排障</span>
+                <span>元素等待</span><span>分支</span><span>市场发布</span><span>远程维护</span>
+              </div>
+              <div class="rpa-numbers"><strong>20+</strong><small>Python 组件</small><strong>50+</strong><small>客户流程</small><strong>10</strong><small>远程交付</small></div>
+            </div>
+          </div>
+          <div class="showcase-info">
+            <div class="showcase-meta"><span class="showcase-stars">PYTHON · RPA</span><span class="showcase-lang">实在智能 · 交付实践</span></div>
+            <h3>企业 RPA 组件与交付</h3>
+            <p>开发约 20 个 Python RPA 组件包并发布至企业市场；维护 50+ 客户流程，补充元素等待、异常分支与失败重试；为 10 家客户完成远程部署、排障和操作文档。</p>
+            <div class="showcase-kpis">
+              <div class="kpi-item"><span class="kpi-num">20+</span><span class="kpi-label">组件包</span></div>
+              <div class="kpi-item"><span class="kpi-num">50+</span><span class="kpi-label">客户流程</span></div>
+              <div class="kpi-item"><span class="kpi-num">10</span><span class="kpi-label">远程交付</span></div>
+            </div>
+            <div class="project-tech"><span>Python</span><span>RPA</span><span>影刀</span><span>自动化</span><span>交付</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="achievements">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">ACHIEVEMENTS</span>
+        <h2 class="section-title">荣誉与认证</h2>
+      </div>
+      <div class="achievements-grid">
+        <div class="achievement-card reveal"><div class="achievement-icon">🥉</div><h3>蓝桥杯国赛三等奖</h3><p>Python · 2025</p><span class="achievement-badge">国家级</span></div>
+        <div class="achievement-card reveal"><div class="achievement-icon">🥈</div><h3>蓝桥杯省赛二等奖</h3><p>C 语言 · 2024</p><span class="achievement-badge">省级</span></div>
+        <div class="achievement-card reveal"><div class="achievement-icon">🏅</div><h3>中国国际大学生创新大赛</h3><p>省赛铜奖</p><span class="achievement-badge">创新创业</span></div>
+        <div class="achievement-card reveal"><div class="achievement-icon">📐</div><h3>CMC 省赛二等奖</h3><p>数学竞赛</p><span class="achievement-badge">学科竞赛</span></div>
+        <div class="achievement-card reveal"><div class="achievement-icon">🎓</div><h3>校级奖学金</h3><p>重庆邮电大学</p><span class="achievement-badge">学业表现</span></div>
+        <div class="achievement-card reveal"><div class="achievement-icon">⚙️</div><h3>RPA 高级认证</h3><p>影刀 / 实在 RPA · CET-6</p><span class="achievement-badge">技能认证</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">GET IN TOUCH</span>
+        <h2 class="section-title">联系我</h2>
+        <p class="section-desc">正在寻找后端开发 / Agent 工程方向实习，意向上海、杭州</p>
+      </div>
+      <div class="contact-grid">
+        <a class="contact-card reveal" href="mailto:2946488905@qq.com"><div class="contact-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><h3>邮箱</h3><p>2946488905@qq.com</p></a>
+        <a class="contact-card reveal" href="https://github.com/wanranfengqiu-cyber" target="_blank" rel="noreferrer"><div class="contact-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A12.1 12.1 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576A12.01 12.01 0 0 0 24 12c0-6.627-5.373-12-12-12Z"/></svg></div><h3>GitHub</h3><p>wanranfengqiu-cyber</p></a>
+        <a class="contact-card reveal" href="tel:+8618315230140"><div class="contact-icon">☎</div><h3>电话</h3><p>183-1523-0140</p></a>
+        <div class="contact-card reveal"><div class="contact-icon">📍</div><h3>城市</h3><p>杭州 · 意向上海 / 杭州</p></div>
+      </div>
+      <div class="contact-cta reveal"><div class="cta-card"><h3>寻找后端开发 / Agent 工程机会</h3><p>2027 届本科，关注 Java 后端、Agent Harness、上下文工程与 RAG 检索。</p><div class="cta-info"><span>🎓 重庆邮电大学 · 通信工程</span><span>💼 2 段实习</span><span>📍 上海 / 杭州</span></div></div></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand"><span class="footer-logo">SYP</span><p>Backend Engineer &amp; Agent Harness</p></div>
+        <div class="footer-links"><a href="https://github.com/wanranfengqiu-cyber" target="_blank" rel="noreferrer">GitHub</a><a href="mailto:2946488905@qq.com">Email</a><a href="#projects">Projects</a></div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 孙余鹏. Built with focus, shipped with evidence.</p><p class="template-credit">Visual template based on <a href="https://github.com/bcefghj/bcefghj.github.io" target="_blank" rel="noreferrer">bcefghj.github.io</a></p></div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
