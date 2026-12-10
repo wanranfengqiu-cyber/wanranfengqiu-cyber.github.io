@@ -1,4 +1,4 @@
-import { demoData } from './demo-data.js';
+import { demoData, backendTrace } from './demo-data.js?v=20261210-2';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -23,12 +23,25 @@ const documentState = $('#documentState');
 const startButtons = $$('[data-start-demo]');
 const tabButtons = $$('.result-tab');
 const tabPanels = { risk: $('#tabRisk'), fields: $('#tabFields'), approval: $('#tabApproval') };
+const backendFlow = $('#backendFlow');
+const traceLayer = $('#traceLayer');
+const traceIndex = $('#traceIndex');
+const traceTitle = $('#traceTitle');
+const traceState = $('#traceState');
+const traceDescription = $('#traceDescription');
+const traceCode = $('#traceCode');
+const traceInput = $('#traceInput');
+const traceOutput = $('#traceOutput');
+const traceMetrics = $('#traceMetrics');
+const traceShortLabels = ['接口与鉴权', 'DOCX 解析', '任务与版本', '知识召回', 'AI 预审', '证据校验', '结果落库', '审批流转'];
 
 let running = false;
 let complete = false;
 let runToken = 0;
 let approvalIndex = 0;
 let eventClock = 0;
+let selectedTrace = 0;
+let traceStates = Array(backendTrace.length).fill('wait');
 
 function escapeHtml(value) {
   return String(value)
@@ -79,6 +92,53 @@ function renderPipeline() {
   `).join('');
 }
 
+function renderTraceDetail(index) {
+  const step = backendTrace[index];
+  if (!step) return;
+  const state = traceStates[index] || 'wait';
+  const stateLabels = { wait: 'READY', active: 'RUNNING', done: 'PASSED' };
+  traceLayer.textContent = step.layer;
+  traceIndex.textContent = `STEP ${String(index + 1).padStart(2, '0')} / ${String(backendTrace.length).padStart(2, '0')}`;
+  traceTitle.textContent = step.title;
+  traceState.textContent = stateLabels[state] || 'READY';
+  traceState.className = `trace-state ${state}`;
+  traceDescription.textContent = step.description;
+  traceCode.textContent = step.code;
+  traceInput.textContent = step.input;
+  traceOutput.textContent = step.output;
+  traceMetrics.innerHTML = step.metrics.map(([label, value]) => `
+    <div><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></div>
+  `).join('');
+}
+
+function renderBackendFlow() {
+  backendFlow.innerHTML = backendTrace.map((step, index) => {
+    const state = traceStates[index] || 'wait';
+    const selected = index === selectedTrace ? 'is-selected' : '';
+    return `
+      <button class="backend-step is-${state} ${selected}" type="button" data-trace-step="${index}" aria-label="查看后端步骤 ${index + 1}：${escapeHtml(step.title)}">
+        <span class="backend-step-node">${state === 'done' ? '✓' : String(index + 1).padStart(2, '0')}</span>
+        <span class="backend-step-copy"><strong>${escapeHtml(traceShortLabels[index])}</strong><small>${escapeHtml(step.layer)}</small></span>
+        <span class="backend-step-line"></span>
+      </button>
+    `;
+  }).join('');
+  $$('.backend-step', backendFlow).forEach((button) => {
+    button.addEventListener('click', () => {
+      selectedTrace = Number(button.dataset.traceStep);
+      $('#followLabel').textContent = running ? 'MANUAL INSPECT' : 'SELECTED STAGE';
+      renderBackendFlow();
+    });
+  });
+  renderTraceDetail(selectedTrace);
+}
+
+function updateTraceProgress(activeIndex, doneIndices = []) {
+  traceStates = backendTrace.map((_, index) => doneIndices.includes(index) ? 'done' : index === activeIndex ? 'active' : 'wait');
+  selectedTrace = activeIndex;
+  $('#followLabel').textContent = 'AUTO FOLLOW';
+  renderBackendFlow();
+}
 function renderFields() {
   fieldList.innerHTML = demoData.fields.map((field) => `
     <div class="field-row ${field.status === 'warn' ? 'warn' : ''}">
@@ -177,7 +237,7 @@ function markContractRisks() {
 
 function renderRisks() {
   riskList.innerHTML = demoData.risks.map((risk) => `
-    <article class="risk-card" data-risk-card="${risk.id}" data-clause="${risk.clause}">
+    <article class="risk-card risk-${risk.level}" data-risk-card="${risk.id}" data-clause="${risk.clause}">
       <button class="risk-summary" type="button" aria-expanded="false">
         <span class="risk-id">${escapeHtml(risk.id)}</span>
         <span class="risk-main"><strong>${escapeHtml(risk.title)}</strong><small>第 ${escapeHtml(risk.clause)} 条 · 置信度 ${risk.confidence}</small></span>
@@ -254,6 +314,9 @@ function resetDemo() {
   $$('.clause').forEach((clause) => {
     clause.classList.remove('is-risk', 'is-high', 'is-medium', 'is-low', 'is-focused', 'reveal');
   });
+  traceStates = Array(backendTrace.length).fill('wait');
+  selectedTrace = 0;
+  renderBackendFlow();
   renderApprovals();
   updateStartButtonState('idle');
 }
@@ -275,6 +338,7 @@ async function startDemo({ scroll = false } = {}) {
   insightRunning.hidden = false;
   Object.values(tabPanels).forEach((panel) => { panel.hidden = true; });
   updateStartButtonState('running');
+  updateTraceProgress(0, []);
   if (scroll) $('#workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
 
   const steps = [
@@ -282,6 +346,13 @@ async function startDemo({ scroll = false } = {}) {
     { index: 1, progress: 49, label: '知识召回', running: '正在召回知识证据', message: '正在检索法规、内部规则与相似审查案例…', event: '知识召回完成：命中 5 条法规依据，生成 K1 候选证据' },
     { index: 2, progress: 76, label: 'AI 法务预审', running: '正在生成审查意见', message: '正在识别风险条款、判断等级并生成修改建议…', event: 'AI 法务预审完成：发现 5 项风险，高风险 2 项' },
     { index: 3, progress: 94, label: '证据校验', running: '正在校验引用证据', message: '正在校验 K1/K2 编号、条款定位与结论一致性…', event: '证据校验通过：10 条证据引用均可回到原文' }
+  ];
+
+  const traceMap = [
+    { active: 1, done: [0] },
+    { active: 3, done: [0, 1, 2] },
+    { active: 4, done: [0, 1, 2, 3] },
+    { active: 5, done: [0, 1, 2, 3, 4] }
   ];
 
   for (let i = 0; i < steps.length; i += 1) {
@@ -295,6 +366,8 @@ async function startDemo({ scroll = false } = {}) {
     runningMessage.textContent = step.message;
     documentState.textContent = step.label;
     addEvent(step.event);
+    const trace = traceMap[i];
+    updateTraceProgress(trace.active, trace.done);
     await delay(i === 0 ? 1050 : 900);
   }
 
@@ -310,7 +383,13 @@ async function startDemo({ scroll = false } = {}) {
   addEvent('审查完成：已生成结构化法务意见与两阶段审批链');
   markContractRisks();
   renderRisks();
+  const firstRisk = $('.risk-card', riskList);
+  if (firstRisk) {
+    firstRisk.classList.add('is-open');
+    $('.risk-summary', firstRisk).setAttribute('aria-expanded', 'true');
+  }
   renderApprovals();
+  updateTraceProgress(6, [0, 1, 2, 3, 4, 5]);
   showResultTab('risk');
   updateStartButtonState('complete');
 }
@@ -335,6 +414,8 @@ approvalAction.addEventListener('click', () => {
   approvalIndex += 1;
   renderApprovals();
   showResultTab('approval');
+  const done = approvalIndex >= demoData.approvals.length ? [0, 1, 2, 3, 4, 5, 6, 7] : [0, 1, 2, 3, 4, 5, 6];
+  updateTraceProgress(7, done);
 });
 
 renderContract();

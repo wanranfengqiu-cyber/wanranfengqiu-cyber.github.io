@@ -91,3 +91,85 @@ export const demoData = {
     { id: 'admin', label: '管理员审批', role: '系统管理员', detail: '完成最终审批' }
   ]
 };
+export const backendTrace = [
+  {
+    id: 'api',
+    layer: 'SPRING SECURITY',
+    title: '接口请求与身份校验',
+    description: '前端携带 JWT 调用非标合同接口。Spring Security 先完成身份认证，Controller 再读取当前用户和角色，进入任务创建逻辑。',
+    input: 'metadata + MultipartFile + Bearer JWT',
+    output: 'userId + role + 合法的文件元数据',
+    code: 'POST /api/ems/non-standard-contract\nAuthorization: Bearer <JWT>\n\nUser user = currentUser(authentication);\ntaskService.create(metadata, file, user.getId(), user.getRole().name());',
+    metrics: [['AUTH', 'JWT'], ['ROLE', 'EMPLOYEE'], ['ENTRY', 'REST']]
+  },
+  {
+    id: 'parse',
+    layer: 'APACHE POI',
+    title: '保存文件并解析 DOCX',
+    description: '服务端校验文件后写入受控存储目录，再使用 Apache POI 解析正文和表格，得到后续审查与定位所依赖的纯文本。',
+    input: '职场租赁合同（演示）.docx',
+    output: '42 个段落 / 表格内容 / 文件存储路径',
+    code: 'file.transferTo(storedPath);\nString contentText = parseDocx(storedPath);\nif (contentText.isBlank()) throw ...;\n// Apache POI: XWPFDocument + paragraph / table traversal',
+    metrics: [['DOCX', '42 段'], ['FORMAT', 'DOCX'], ['PARSE', 'POI']]
+  },
+  {
+    id: 'task',
+    layer: 'MYSQL + REDIS',
+    title: '创建任务、版本与幂等状态',
+    description: 'MySQL 写入任务主体和初始版本，记录内容哈希；Redis 用于并发幂等控制和状态缓存，避免同一任务被重复创建。',
+    input: '解析结果 + 原始文件 + 当前用户',
+    output: 'taskId / versionId / contentHash / UPLOADED',
+    code: 'task.setStatus("UPLOADED");\ntaskRepository.save(task);\nversionRepository.save(version);\n\n// Redis idempotency key\nredis.opsForValue().setIfAbsent(key, taskId, 10, MINUTES);',
+    metrics: [['TASK', 'NS-7F3A'], ['VERSION', 'v1'], ['STATUS', 'UPLOADED']]
+  },
+  {
+    id: 'rag',
+    layer: 'KNOWLEDGE / RAG',
+    title: '按条款召回知识证据',
+    description: 'Retriever 根据合同文本和条款主题查询法规、内部规则与审查案例，生成带编号的 K1 候选证据，供模型引用。',
+    input: '合同正文 + 条款主题 + 知识库索引',
+    output: '5 个 K1 候选 / 法条原文 / 版本信息',
+    code: 'List<SearchResult> evidence =\n  retrieveEvidence(task, stage, version);\n\n// evidenceId: K1 ... K5\n// 保留 title / article / quote / version',
+    metrics: [['K1', '5 条'], ['RETRIEVER', 'RAG'], ['INDEX', 'LOCAL']]
+  },
+  {
+    id: 'llm',
+    layer: 'MODEL GATEWAY',
+    title: '构造 Prompt 并执行 AI 预审',
+    description: '后端把合同正文、阶段指令和 K1 证据拼成 Prompt，通过统一模型网关调用当前启用的供应商，并要求结构化 JSON 输出。',
+    input: 'contract text + K1 evidence + output schema',
+    output: '5 项风险 / 等级 / 建议 / evidence_ids',
+    code: 'String prompt = buildPrompt(task, version, runtime, stage, evidence);\nCompletionResult completion =\n  modelGateway.chat(runtime, systemPrompt, prompt);\nMap<String,Object> parsed = parseModelOutput(completion.content());',
+    metrics: [['MODEL', 'ACTIVE'], ['RISKS', '5'], ['OUTPUT', 'JSON']]
+  },
+  {
+    id: 'guard',
+    layer: 'EVIDENCE GUARD',
+    title: '校验引用编号与原文锚点',
+    description: '结果落库前，后端会把模型返回的 evidence_ids 与本次召回池逐项比对，只保留真实存在的证据，并把 K1 法条和 K2 合同原文关联起来。',
+    input: 'AI JSON + 本次 evidence pool',
+    output: '10 条通过校验的引用 / K1 + K2',
+    code: 'enrichCitations(payload, evidence);\nString citationsJson = taskService.toJson(evidenceToCitations(evidence));\n\n// 只允许引用本轮证据\n// citation_count = 10',
+    metrics: [['CITATIONS', '10'], ['K1', '5'], ['K2', '5']]
+  },
+  {
+    id: 'persist',
+    layer: 'MYSQL / REVIEW RUN',
+    title: '保存审查结果与任务状态',
+    description: '运行记录、模型输出、引用证据和任务当前阶段分别持久化。前端轮询任务时读取的是 MySQL 中的稳定结果，而不是直接依赖模型响应。',
+    input: 'resultJson + citationsJson + run metadata',
+    output: 'COMPLETED run / PRECHECK_COMPLETED task',
+    code: 'run.setStatus("COMPLETED");\nrun.setResultJson(resultJson);\nrun.setCitationsJson(citationsJson);\nrunRepository.save(run);\n\ntask.setStatus("PRECHECK_COMPLETED");',
+    metrics: [['RUN', 'COMPLETED'], ['TASK', 'PRECHECK'], ['STORE', 'MYSQL']]
+  },
+  {
+    id: 'approval',
+    layer: 'APPROVAL FLOW',
+    title: '法务确认与两阶段审批',
+    description: '法务先确认当前版本的审查结果；通过后创建审批实例和审批步骤，依次经过业务审批与管理员审批，完成合同状态流转。',
+    input: '法务确认意见 + completed review run',
+    output: 'LEGAL_CONFIRMED → BUSINESS → ADMIN',
+    code: 'taskService.confirm(taskId, opinion, userId, role);\napprovalService.submit(taskId, userId, role);\napprovalService.approve(approvalId, comment, userId, role);',
+    metrics: [['LEGAL', 'CONFIRMED'], ['BUSINESS', 'PENDING'], ['ADMIN', 'PENDING']]
+  }
+];

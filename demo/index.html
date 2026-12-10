@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="demo.css?v=20261210-2">
 </head>
 <body>
   <div class="ambient-grid" aria-hidden="true"></div>
@@ -74,7 +74,7 @@
           <span class="section-kicker">LIVE WALKTHROUGH</span>
           <h2 id="workspace-title">审查工作台</h2>
         </div>
-        <p>固定示例 · 可重复播放 · 点击风险项定位原文</p>
+        <p>固定示例 · 可重复播放 · 点击风险项定位原文 <a class="trace-jump" href="#backend-trace">查看后端轨迹 ↓</a></p>
       </div>
 
       <div class="workbench" id="workbench">
@@ -201,6 +201,38 @@
       </div>
     </section>
 
+    <section class="backend-section" id="backend-trace" aria-labelledby="backend-title">
+      <div class="backend-heading">
+        <div>
+          <span class="section-kicker">BACKEND TRACE</span>
+          <h2 id="backend-title">后端是怎么一步一步跑完的</h2>
+          <p>跟随审查进度自动推进，也可以点击任意节点查看真实代码路径、输入和输出。</p>
+        </div>
+        <div class="backend-follow"><i></i><span id="followLabel">AUTO FOLLOW</span><b>8 STAGES</b></div>
+      </div>
+      <div class="backend-console">
+        <div class="backend-flow" id="backendFlow" aria-label="后端执行步骤"></div>
+        <div class="backend-inspector" aria-live="polite">
+          <div class="inspector-top">
+            <div class="trace-layer" id="traceLayer">SPRING SECURITY</div>
+            <div class="inspector-title"><span id="traceIndex">STEP 01 / 08</span><h3 id="traceTitle">接口请求与身份校验</h3></div>
+            <span class="trace-state" id="traceState">READY</span>
+          </div>
+          <p class="trace-description" id="traceDescription"></p>
+          <div class="trace-detail-grid">
+            <div class="trace-code-panel">
+              <div class="trace-panel-head"><span>CODE PATH</span><b>JAVA / SPRING BOOT</b></div>
+              <pre id="traceCode"></pre>
+            </div>
+            <div class="trace-io-panel">
+              <div class="trace-io-card"><span>INPUT</span><p id="traceInput"></p></div>
+              <div class="trace-io-card trace-output"><span>OUTPUT</span><p id="traceOutput"></p></div>
+            </div>
+          </div>
+          <div class="trace-metrics" id="traceMetrics"></div>
+        </div>
+      </div>
+    </section>
     <section class="closing-note">
       <span class="closing-index">01</span>
       <div><span class="section-kicker">BEHIND THE DEMO</span><h2>你看到的是预置结果，背后是完整的产品链路。</h2></div>
@@ -211,6 +243,6 @@
 
   <footer class="site-footer"><span>© 2026 孙余鹏</span><span>CONTRACT INTELLIGENCE · INTERACTIVE DEMO</span><a href="../">HOME ↗</a></footer>
 
-  <script type="module" src="demo.js"></script>
+  <script type="module" src="demo.js?v=20261210-2"></script>
 </body>
 </html>
