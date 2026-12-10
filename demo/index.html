@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="合同智能审查系统交互式 Demo：预置职场租赁合同，展示 DOCX 解析、AI 法务预审、K1/K2 证据与两阶段审批。">
+  <title>合同智能审查 Demo | 孙余鹏</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-a" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-b" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="返回孙余鹏个人主页">
+      <span class="brand-mark">SYP</span>
+      <span class="brand-copy"><strong>Contract Intelligence</strong><small>INTERACTIVE CASE FILE</small></span>
+    </a>
+    <div class="demo-flag"><i></i><span>DEMO MODE</span><b>PRE-COMPUTED</b></div>
+    <div class="topbar-actions">
+      <a class="source-link" href="https://github.com/wanranfengqiu-cyber/contract-review-lb" target="_blank" rel="noreferrer">查看源码 ↗</a>
+      <a class="back-link" href="../">返回个人主页</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="demo-title">
+      <div class="intro-copy">
+        <div class="eyebrow"><span>CONTRACT REVIEW / CASE 01</span><span class="eyebrow-rule"></span><span>约 2 分钟</span></div>
+        <h1 id="demo-title">把一份合同，<br><em>审成一条证据链。</em></h1>
+        <p class="intro-lead">载入一份预置的职场租赁合同，体验段落解析、知识召回、AI 法务预审与两阶段审批。每一条风险结论，都能回到法律依据和合同原文。</p>
+        <div class="intro-actions">
+          <button class="btn btn-primary" type="button" data-start-demo>
+            <span>开始示例审查</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <a class="btn btn-quiet" href="#workspace">先看界面</a>
+        </div>
+        <p class="demo-disclaimer"><span class="disclaimer-dot"></span>演示使用预置合同与预置审查结果，不调用真实模型，不构成法律意见。</p>
+      </div>
+
+      <aside class="case-visual" aria-label="项目能力摘要">
+        <div class="case-orbit case-orbit-one"></div>
+        <div class="case-orbit case-orbit-two"></div>
+        <div class="case-card case-card-back">
+          <span class="case-card-label">APPROVAL</span>
+          <strong>业务 → 管理员</strong>
+          <small>两阶段审批</small>
+        </div>
+        <div class="case-card case-card-mid">
+          <span class="case-card-label">K1 / K2</span>
+          <strong>法律依据 + 原文锚点</strong>
+          <small>证据编号 · 可追溯</small>
+        </div>
+        <div class="case-card case-card-front">
+          <div class="case-front-head"><span>CASE 01</span><span class="case-status"><i></i>READY</span></div>
+          <div class="case-mini-title">职场租赁合同</div>
+          <div class="case-mini-lines"><span></span><span></span><span></span><span></span></div>
+          <div class="case-front-foot"><span>DOCX</span><span>RAG</span><span>AI REVIEW</span></div>
+        </div>
+        <div class="case-stat case-stat-top"><strong>5</strong><span>风险项</span></div>
+        <div class="case-stat case-stat-bottom"><strong>10</strong><span>证据引用</span></div>
+      </aside>
+    </section>
+
+    <section class="workspace-section" id="workspace" aria-labelledby="workspace-title">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">LIVE WALKTHROUGH</span>
+          <h2 id="workspace-title">审查工作台</h2>
+        </div>
+        <p>固定示例 · 可重复播放 · 点击风险项定位原文</p>
+      </div>
+
+      <div class="workbench" id="workbench">
+        <div class="workbench-bar">
+          <div class="file-summary">
+            <span class="file-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v5h5M10 12h5M10 16h5"/></svg></span>
+            <div><strong id="fileName">职场租赁合同（演示）.docx</strong><small><span id="fileCode">DEMO-LB-2026-001</span> · <span id="fileType">非标准合同 · 租赁类</span></small></div>
+          </div>
+          <div class="run-status" aria-live="polite">
+            <span id="progressLabel">等待开始</span>
+            <div class="progress-track"><span id="progressFill"></span></div>
+            <b id="progressValue">0%</b>
+          </div>
+          <button class="reset-button" id="resetDemo" type="button" title="重置演示">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M5.3 15a7 7 0 0 0 11.9 2.4L20 14M4 10l2.8-3.4A7 7 0 0 1 18.7 9"/></svg>
+            重置
+          </button>
+        </div>
+
+        <div class="stage-rail" id="stageRail" aria-label="审查阶段"></div>
+
+        <div class="workbench-grid">
+          <aside class="process-column">
+            <div class="column-card file-card">
+              <div class="card-label">SOURCE FILE</div>
+              <div class="file-stack-icon" aria-hidden="true"><span>DOCX</span></div>
+              <strong id="paperTitleMini">职场租赁合同</strong>
+              <div class="file-meta-grid">
+                <span><small>页数</small><b id="pageCount">4</b></span>
+                <span><small>段落</small><b id="paragraphCount">42</b></span>
+                <span><small>类型</small><b>租赁</b></span>
+              </div>
+              <div class="file-hash">SHA256 · 7F3A…9B21</div>
+            </div>
+
+            <div class="column-card process-card">
+              <div class="card-label">REVIEW PIPELINE</div>
+              <ol class="process-list" id="processList"></ol>
+            </div>
+
+            <div class="column-card event-card">
+              <div class="card-label">EVENT STREAM</div>
+              <div class="event-log" id="eventLog" aria-live="polite">
+                <p><time>00:00</time><span>等待启动示例审查</span></p>
+              </div>
+            </div>
+
+            <p class="rail-note"><span>DEMO</span> 所有输出来自预置 fixture，用于展示真实产品链路。</p>
+          </aside>
+
+          <section class="document-column" aria-label="合同原文">
+            <div class="document-toolbar">
+              <div class="toolbar-left"><span class="live-dot"></span><span id="documentState">文档已载入</span></div>
+              <div class="toolbar-right"><span>100%</span><span class="toolbar-separator"></span><span>第 1 / 4 页</span></div>
+            </div>
+            <div class="paper-scroll" id="paperScroll">
+              <article class="paper" id="contractPaper">
+                <div class="paper-scan" id="paperScan" aria-hidden="true"></div>
+                <header class="paper-header">
+                  <div class="paper-demo-label">DEMO · 已脱敏示例文本</div>
+                  <h2 id="contractTitle">职场租赁合同</h2>
+                  <p>合同编号：<span id="contractCode">DEMO-LB-2026-001</span></p>
+                </header>
+                <div class="paper-parties" id="paperParties"></div>
+                <div class="paper-body" id="contractBody"></div>
+                <div class="paper-signature">
+                  <div><span>甲方（盖章）</span><i></i><small>星屿办公空间有限公司</small></div>
+                  <div><span>乙方（盖章）</span><i></i><small>远川科技有限公司</small></div>
+                </div>
+                <footer class="paper-footer"><span>示例合同 · 非真实业务文件</span><span>PAGE 01 / 04</span></footer>
+              </article>
+            </div>
+          </section>
+
+          <aside class="insight-column" aria-label="审查结果">
+            <div class="insight-head">
+              <div><span class="card-label">AI REVIEW PANEL</span><h3>审查结论</h3></div>
+              <span class="fixture-chip">FIXTURE</span>
+            </div>
+            <div class="result-tabs" role="tablist" aria-label="结果分类">
+              <button class="result-tab active" type="button" data-tab="risk" role="tab" aria-selected="true">风险 <b>5</b></button>
+              <button class="result-tab" type="button" data-tab="fields" role="tab" aria-selected="false">字段 <b>4</b></button>
+              <button class="result-tab" type="button" data-tab="approval" role="tab" aria-selected="false">审批 <b>3</b></button>
+            </div>
+            <div class="insight-body">
+              <div class="insight-idle" id="insightIdle">
+                <div class="idle-radar" aria-hidden="true"><span></span><span></span><i></i></div>
+                <h4>等待审查任务</h4>
+                <p>开始后将依次展示解析、知识召回、AI 法务预审与证据校验。</p>
+                <button class="btn btn-primary btn-compact" type="button" data-start-demo>开始审查</button>
+              </div>
+
+              <div class="insight-running" id="insightRunning" hidden>
+                <div class="running-head"><span class="running-pulse"></span><b id="runningTitle">正在解析合同</b></div>
+                <div class="skeleton-card"><span></span><span></span><span></span></div>
+                <div class="skeleton-card"><span></span><span></span><span></span></div>
+                <div class="skeleton-card"><span></span><span></span><span></span></div>
+                <p class="running-message" id="runningMessage">正在建立段落与表格的位置锚点…</p>
+              </div>
+
+              <div class="tab-panel" id="tabRisk" hidden>
+                <div class="result-summary">
+                  <div><small>发现风险</small><strong id="riskTotal">5</strong></div>
+                  <div class="summary-high"><small>高风险</small><strong id="highTotal">2</strong></div>
+                  <div><small>平均置信度</small><strong id="confidenceAvg">88%</strong></div>
+                </div>
+                <div class="risk-list" id="riskList"></div>
+              </div>
+
+              <div class="tab-panel" id="tabFields" hidden>
+                <div class="field-summary"><span>3 项通过</span><span>1 项预警</span></div>
+                <div class="field-list" id="fieldList"></div>
+              </div>
+
+              <div class="tab-panel" id="tabApproval" hidden>
+                <div class="approval-intro"><span>审批链</span><p>法务确认后进入业务审批，最终由管理员审批完成。</p></div>
+                <div class="approval-list" id="approvalList"></div>
+                <button class="btn btn-approval" type="button" id="approvalAction">模拟法务确认</button>
+                <p class="approval-hint" id="approvalHint">演示操作不会写入任何真实数据。</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-note">
+      <span class="closing-index">01</span>
+      <div><span class="section-kicker">BEHIND THE DEMO</span><h2>你看到的是预置结果，背后是完整的产品链路。</h2></div>
+      <p>真实项目包含 JWT 权限、DOCX 标注与差异审查、Redis 异步任务、11 家模型供应商、知识库 RAG、OnlyOffice 协同编辑、合同版本和两阶段审批。</p>
+      <a href="https://github.com/wanranfengqiu-cyber/contract-review-lb" target="_blank" rel="noreferrer">查看实现与 README <span>↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>© 2026 孙余鹏</span><span>CONTRACT INTELLIGENCE · INTERACTIVE DEMO</span><a href="../">HOME ↗</a></footer>
+
+  <script type="module" src="demo.js"></script>
+</body>
+</html>
