@@ -1,4 +1,4 @@
-import { demoData, backendTrace } from './demo-data.js?v=20261210-2';
+import { demoData, backendTrace } from './demo-data.js?v=20261210-3';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -126,7 +126,7 @@ function renderBackendFlow() {
   $$('.backend-step', backendFlow).forEach((button) => {
     button.addEventListener('click', () => {
       selectedTrace = Number(button.dataset.traceStep);
-      $('#followLabel').textContent = running ? 'MANUAL INSPECT' : 'SELECTED STAGE';
+      $('#followLabel').textContent = running ? '手动查看' : '已选择步骤';
       renderBackendFlow();
     });
   });
@@ -136,7 +136,7 @@ function renderBackendFlow() {
 function updateTraceProgress(activeIndex, doneIndices = []) {
   traceStates = backendTrace.map((_, index) => doneIndices.includes(index) ? 'done' : index === activeIndex ? 'active' : 'wait');
   selectedTrace = activeIndex;
-  $('#followLabel').textContent = 'AUTO FOLLOW';
+  $('#followLabel').textContent = '自动跟随';
   renderBackendFlow();
 }
 function renderFields() {
