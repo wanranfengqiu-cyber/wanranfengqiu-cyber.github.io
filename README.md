@@ -14,10 +14,10 @@ python -m http.server 8080
 
 ## 页面内容
 
-- 首屏：孙余鹏 / 后端开发工程师 / Agent Harness
+- 首屏：孙余鹏 / 后端开发工程师 / Java / Agent Systems
 - 关于我：重庆邮电大学通信工程本科，2027 届
-- 技术栈：Java 后端、Agent Harness、Context Engineering、RAG 与工程化
-- 重点项目：Soiawork Agent 平台、合同智能审查系统、RPA 组件与交付
+- 技术栈：Java 21、Spring Boot、Vue 3、Agent Harness、RAG、OnlyOffice 与工程化
+- 重点项目：Soiawork Agent 平台、Java 合同智能审查系统、RPA 组件与交付
 - 荣誉与认证：蓝桥杯、创新大赛、CMC、奖学金、RPA 认证
 - 联系方式：邮箱、GitHub、电话、城市
 
